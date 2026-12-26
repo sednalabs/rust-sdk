@@ -6,7 +6,7 @@ on:
     tags:
       - 'release-*'
   pull_request:
-    branches: [ main, release ]
+    branches: [ main, release, 'baseline/rmcp-3-17-0-20261222' ]
 
 env:
   CARGO_TERM_COLOR: always
