@@ -2167,7 +2167,8 @@ where
                                     handler_id,
                                     ORIGINATING_PROTOCOL_VERSION.scope(
                                         handler_version,
-                                        service.handle_request(request, context),
+                                        // Keep large dispatcher futures off the task's poll stack.
+                                        Box::pin(service.handle_request(request, context)),
                                     ),
                                 )
                                 .await;
@@ -3050,3 +3051,6 @@ mod request_timeout_tests {
             .await;
     }
 }
+
+#[cfg(all(test, feature = "server", feature = "client", not(feature = "local")))]
+mod large_handler_future_tests;
